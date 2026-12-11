@@ -377,11 +377,14 @@ function floridaMap(R) {
 }
 
 const fdotBlock = () => `
-<section class="section fdot-section" id="fdot-prequalification">
-  <div class="container">
-    <div class="section-head"><div><p class="eyebrow light reveal">FDOT Prequalified</p><h2 class="reveal">Prequalified by the Florida Department of Transportation</h2><p class="reveal">CGM is prequalified by FDOT in ${fdotWorkTypes.length} work types, so agencies and prime consultants can team with us with confidence.</p></div></div>
-    <ul class="fdot-grid">
-      ${fdotWorkTypes.map(([c, n], i) => `<li class="fdot-sign reveal" style="--d:${(i % 5) * 60}ms"><span class="fdot-code">${c}</span><span class="fdot-name">${esc(n)}</span></li>`).join('')}
+<section class="fdot-section" id="fdot-prequalification">
+  <div class="container fdot-inner">
+    <div class="fdot-title reveal">
+      <p class="eyebrow">FDOT Prequalified</p>
+      <h2>${fdotWorkTypes.length} work types</h2>
+    </div>
+    <ul class="fdot-list reveal">
+      ${fdotWorkTypes.map(([c, n]) => `<li><span class="fdot-code">${c}</span>${esc(n)}</li>`).join('')}
     </ul>
   </div>
 </section>`;
