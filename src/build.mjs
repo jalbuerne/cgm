@@ -893,7 +893,7 @@ function aboutPage() {
     schemas: [breadcrumbs('', [['About', 'about/']]).schema, faqSchema(faqs)],
     body: (R) => `
 <section class="page-hero has-photo">
-  <div class="page-hero-photo" aria-hidden="true">${img(R, pimg('site/team.webp'), '', '', ' fetchpriority="high"')}</div>
+  <div class="page-hero-photo" aria-hidden="true">${img(R, pimg('site/drill-rig-riverfront.webp'), '', '', ' fetchpriority="high"')}</div>
   <div class="container">${breadcrumbs(R, [['About', 'about/']]).html}
     <h1>Reliable solutions from a team with 40+ years of experience</h1>
     <p class="lead">A multidisciplinary engineering firm based in Jacksonville and serving Florida since ${site.founded}.</p>
@@ -917,11 +917,6 @@ function aboutPage() {
         <div><dt>Certifications</dt><dd>DBE · SBE · LSBE · JSEB</dd></div>
       </dl>
     </aside>
-  </div>
-</section>
-<section class="section pt0">
-  <div class="container">
-    <figure class="team-photo reveal">${img(R, pimg('site/team.webp'), 'The CGM Engineering Consultants team')}<figcaption>The CGM team</figcaption></figure>
   </div>
 </section>
 <section class="section section-tint" id="team">
