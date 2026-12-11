@@ -219,15 +219,6 @@ export const team = [
   { name: 'Webert Lovencin, P.E.', role: 'President', dept: 'CEI', photo: 'people/webert-lovencin.webp',
     bio: '26 years of experience in roadway and bridge construction, including extensive service with the Florida Department of Transportation as Construction Project Engineer, Project Administrator and Consultant CEI.',
     creds: ['Ph.D., M.S. and B.S. in Civil Engineering, University of Florida', 'P.E. Florida #77976 and Alabama #34394', 'FDOT Construction Management Academy, Drilled Shaft, Asphalt, Earthwork and MSE Wall inspection'] },
-  { name: 'Matthew G. Bolton, G.I.T.', role: 'Geologist', dept: 'Materials Testing', photo: 'people/matthew-bolton.webp',
-    bio: 'Over seven years supporting roadway and bridge construction with a focus on materials testing, inspection and quality control in accordance with FDOT standards.',
-    creds: ['B.S., Geosciences; Geological Sciences Certificate, University of Florida', 'ACI Concrete Field Testing Technician Grade I', 'FDOT CTQP: Drilled Shaft, Asphalt Paving, Earthwork, Concrete Field Inspector'] },
-  { name: 'Patrick Honoré, P.E.', role: 'Senior Roadway Design Engineer', dept: 'Design', photo: 'people/patrick-honore.webp',
-    bio: 'Over 29 years in civil engineering across highway design, traffic engineering, airport design and construction administration, highly proficient in AutoCAD Civil 3D and OpenRoads plan production.',
-    creds: ['M.S. and B.S., Civil Engineering, City College of New York', 'P.E. Florida #64872 and New York #080517', 'Certified Public Manager (CPM) I'] },
-  { name: 'Toshika L. Johnson', role: 'Project Manager & Compliance Specialist', dept: 'Administration', photo: 'people/toshika-johnson.webp',
-    bio: 'Leads payroll, billing, DBE status verification, MAC entry, OJT tracking, progress reporting and daily field report review for FDOT projects.',
-    creds: ['B.A.S. Civil Engineering Supervision & Management, Florida State College at Jacksonville (in progress)'] },
 ];
 
 export const clients = [
