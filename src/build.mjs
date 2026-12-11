@@ -16,6 +16,8 @@ const ASSET_VERSION = Date.now().toString(36);
 // ---------- helpers ----------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tel = (p) => 'tel:+1' + p.replace(/\D/g, '');
+const featuredSlugs = ['sr-49-us-129-mill-resurface', 'moncrief-creek-bridge-replacement', 'rivers-edge-iii-rivertown-roundabout', 'gale-lemerand-stadium-road-uf', 'williston-airport-bulk-hangar', 'jta-solicitation-20-013'];
+const featured = featuredSlugs.map((sl) => projects.find((p) => p.slug === sl));
 const svcByKey = Object.fromEntries(services.map((s) => [s.key, s]));
 const officeByKey = Object.fromEntries(offices.map((o) => [o.key, o]));
 const fullAddress = (o) => `${o.street}, ${o.locality}, FL ${o.zip}`;
@@ -232,13 +234,14 @@ const serviceCard = (R, s, i = 0) => `
   <span class="more">Explore ${esc(s.short)} ${icon('arrow')}</span>
 </a>`;
 
-const projectCard = (p, i = 0) => `
-<article class="project-card reveal" style="--d:${(i % 3) * 80}ms" data-services="${p.services.join(' ')}" data-region="${p.region}">
+const projectCard = (R) => (p, i = 0) => `
+<a class="project-card reveal" style="--d:${(i % 3) * 80}ms" href="${R}projects/${p.slug}/" data-services="${p.services.join(' ')}" data-region="${p.region}">
   <div class="project-top">${p.services.map((k) => `<span class="tag">${esc(svcByKey[k].short)}</span>`).join('')}</div>
   <h3>${esc(p.name)}</h3>
   <p>${esc(p.desc)}</p>
-  <dl><div><dt>Client</dt><dd>${esc(p.client)}</dd></div><div><dt>Region</dt><dd>${esc(regionName(p.region))}</dd></div></dl>
-</article>`;
+  <dl><div><dt>Client</dt><dd>${esc(p.client || '—')}</dd></div><div><dt>Location</dt><dd>${esc(p.location)}</dd></div></dl>
+  <span class="more">View project ${icon('arrow')}</span>
+</a>`;
 
 const officeCard = (R, o, { link = true } = {}) => `
 <address class="office-card" data-office="${o.key}">
@@ -371,11 +374,7 @@ function home() {
 <section class="section">
   <div class="container">
     <div class="section-head"><div><p class="eyebrow reveal">Our work</p><h2 class="reveal">Featured projects</h2></div><a class="link-arrow reveal" href="${R}projects/">All projects ${icon('arrow')}</a></div>
-    <div class="filters" data-filter-group="service" role="group" aria-label="Filter projects by service">
-      <button class="chip" aria-pressed="true" data-filter="all">All</button>
-      ${services.map((s) => `<button class="chip" aria-pressed="false" data-filter="${s.key}">${esc(s.short)}</button>`).join('')}
-    </div>
-    <div class="project-grid" data-filter-target>${projects.map(projectCard).join('')}</div>
+    <div class="project-grid">${featured.map(projectCard(R)).join('')}</div>
   </div>
 </section>
 
@@ -548,7 +547,7 @@ function servicePage(s) {
   </div>
 </section>
 ${interactive}
-${related.length ? `<section class="section"><div class="container"><h2 class="reveal">Related projects</h2><div class="project-grid">${related.map(projectCard).join('')}</div></div></section>` : ''}
+${related.length ? `<section class="section"><div class="container"><h2 class="reveal">Related projects</h2><div class="project-grid">${related.map(projectCard(R)).join('')}</div></div></section>` : ''}
 <section class="section pt0">
   <div class="container">
     <h2 class="reveal">${esc(s.short)} services near you</h2>
@@ -632,14 +631,14 @@ function locationPage(o) {
     <h3>Communities</h3><ul class="pill-list">${o.cities.map((c) => `<li>${c}</li>`).join('')}</ul></div>
   </div>
 </section>
-${local.length ? `<section class="section pt0"><div class="container"><h2 class="reveal">Projects in ${esc(o.region)}</h2><div class="project-grid">${local.map(projectCard).join('')}</div></div></section>` : ''}
+${local.length ? `<section class="section pt0"><div class="container"><h2 class="reveal">Projects in ${esc(o.region)}</h2><div class="project-grid">${local.map(projectCard(R)).join('')}</div></div></section>` : ''}
 ${faqBlock(faqs, `${o.city} office questions`)}
 <section class="section pt0"><div class="container"><h2 class="reveal">Other offices</h2><div class="office-grid two">${offices.filter((x) => x !== o).map((x) => officeCard(R, x)).join('')}</div></div></section>`,
   });
 }
 
 function projectsPage() {
-  const regions = [...new Set(projects.map((p) => p.region))];
+  const regions = ['jax', 'gvl', 'sf', 'Florida'].filter((r) => projects.some((p) => p.region === r));
   page('projects/', {
     title: 'Projects | Geotechnical, CMT & CEI Experience in Florida | CGM Engineering',
     desc: 'Selected projects by CGM Engineering Consultants for FDOT, City of Jacksonville, JTA, University of Florida, St. Johns County and private developers.',
@@ -667,10 +666,51 @@ function projectsPage() {
       </div>
     </div>
     <p class="result-count muted" aria-live="polite"></p>
-    <div class="project-grid" data-filter-target>${projects.map(projectCard).join('')}</div>
+    <div class="project-grid" data-filter-target>${projects.map(projectCard(R)).join('')}</div>
     <p class="empty-state" hidden>No projects match those filters yet. <button class="link-button" data-reset>Show all projects</button></p>
   </div>
 </section>`,
+  });
+}
+
+function projectPage(p) {
+  const url = `projects/${p.slug}/`;
+  const bc = [['Projects', 'projects/'], [p.name, url]];
+  const similar = projects.filter((x) => x !== p && x.services.some((k) => p.services.includes(k))).slice(0, 3);
+  const office = officeByKey[p.region];
+  page(url, {
+    title: `${p.name} | ${p.services.map((k) => svcByKey[k].short).join(' & ')} Project | CGM Engineering`,
+    desc: `${p.desc} ${p.location}.`.slice(0, 158),
+    current: 'projects',
+    schemas: [breadcrumbs('', bc).schema],
+    body: (R) => `
+<section class="page-hero">
+  <div class="container">${breadcrumbs(R, bc).html}
+    <div class="project-top">${p.services.map((k) => `<span class="tag light">${esc(svcByKey[k].name)}</span>`).join('')}</div>
+    <h1>${esc(p.name)}</h1>
+    <p class="lead">${esc(p.desc)}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container intro-grid">
+    <div class="reveal">
+      <h2>Scope of services</h2>
+      <ul class="check-list">${p.scope.map((x) => `<li>${icon('check')}${esc(x)}</li>`).join('')}</ul>
+      <p class="muted">Services: ${p.services.map((k) => `<a href="${R}services/${svcByKey[k].slug}/">${esc(svcByKey[k].name)}</a>`).join(' · ')}</p>
+    </div>
+    <aside class="side-card reveal">
+      <h2>Project facts</h2>
+      <dl class="glance">
+        ${p.client ? `<div><dt>Client</dt><dd>${esc(p.client)}</dd></div>` : ''}
+        <div><dt>Location</dt><dd>${esc(p.location)}</dd></div>
+        ${p.year ? `<div><dt>Years</dt><dd>${esc(p.year)}</dd></div>` : ''}
+        <div><dt>Region</dt><dd>${esc(regionName(p.region))}</dd></div>
+        ${office ? `<div><dt>Office</dt><dd><a href="${R}locations/${office.slug}/">${esc(office.city)}</a></dd></div>` : ''}
+      </dl>
+    </aside>
+  </div>
+</section>
+${similar.length ? `<section class="section section-tint"><div class="container"><div class="section-head"><div><h2 class="reveal">Similar projects</h2></div><a class="link-arrow reveal" href="${R}projects/">All projects ${icon('arrow')}</a></div><div class="project-grid">${similar.map(projectCard(R)).join('')}</div></div></section>` : ''}`,
   });
 }
 
@@ -827,6 +867,7 @@ services.forEach(servicePage);
 locationsIndex();
 offices.forEach(locationPage);
 projectsPage();
+projects.forEach(projectPage);
 aboutPage();
 contactPage();
 notFound();

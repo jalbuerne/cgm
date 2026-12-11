@@ -196,13 +196,116 @@ export const services = [
   },
 ];
 
+// Projects copied from nicnevol.com/portfolio. `region` drives the filters (jax, gvl, sf or 'Florida').
 export const projects = [
-  { name: 'SR 500 (US 27A) Mill & Resurface', services: ['cei'], region: 'Florida', client: 'FDOT', desc: 'Construction engineering and inspection for an FDOT milling and resurfacing project (T2761).' },
-  { name: 'Moncrief Creek Bridge Replacement', services: ['cmt'], region: 'jax', client: 'City of Jacksonville', desc: 'Construction materials testing for the replacement of the Moncrief Creek bridge.' },
-  { name: 'Gale Lemerand Drive & Stadium Road', services: ['cmt'], region: 'gvl', client: 'University of Florida', desc: 'Drilled shaft inspection for improvements at the University of Florida campus.' },
-  { name: 'JTA Solicitation No. 20-013', services: ['cmt'], region: 'jax', client: 'Jacksonville Transportation Authority', desc: 'Materials testing as certified DBE/LSBE subconsultant to Watson Civil Construction.' },
-  { name: 'Rivers Edge III Community Development', services: ['geo', 'cmt'], region: 'jax', client: 'Private development', desc: 'Geotechnical and materials testing services for a master-planned community.' },
-  { name: 'St. Johns County Roundabout', services: ['cei'], region: 'jax', client: 'St. Johns County', desc: 'CEI services for roadway and utility improvements, including a new roundabout.' },
+  {
+    slug: 'sr-49-us-129-mill-resurface', name: 'SR 49 (US 129) Mill & Resurface (T2748)', services: ['cei'], region: 'gvl',
+    location: 'Gilchrist County, FL', client: 'FDOT District Two',
+    desc: 'CEI and QA support for the milling and resurfacing of nearly 10 miles of SR 49 (US 129).',
+    scope: ['Construction engineering and inspection', 'Verification of material testing and MAC entries', 'Oversight of contractor quality control', 'Milling, new asphalt layers, shoulder reconstruction and drainage regrading (STA 145+02.46 to STA 673+03.24)'],
+  },
+  {
+    slug: 'sr-500-us-27a-mill-resurface', name: 'SR 500 (US 27A) Mill & Resurface (T2761)', services: ['cei'], region: 'Florida',
+    location: 'Florida', client: 'FDOT',
+    desc: 'Construction engineering and inspection for an FDOT milling and resurfacing project.',
+    scope: ['Construction engineering and inspection', 'Field inspection and documentation', 'Quality assurance support'],
+  },
+  {
+    slug: 'sr-121-rrr-design', name: 'SR 121 (RRR Design) from Union County to South of I-10', services: ['civil'], region: 'gvl',
+    location: 'Union & Baker Counties, FL', client: 'FDOT District Two',
+    desc: 'Maintenance of traffic assessment and constructability review for about 9.3 miles of two-lane roadway.',
+    scope: ['Maintenance of traffic (MOT) assessment', 'Constructability review', 'Resurfacing, restoration and rehabilitation (RRR) design support'],
+  },
+  {
+    slug: 'clay-county-asphalt-resurfacing-65415', name: 'Clay County Asphalt Resurfacing (Project 65415)', services: ['cmt'], region: 'jax',
+    location: 'Clay County, FL', client: 'FDOT',
+    desc: 'Asphalt materials testing in collaboration with Hubbard Construction on multiple roadways.',
+    scope: ['Asphalt technician services', 'Asphalt density and compaction testing', 'Field documentation for FDOT acceptance'],
+  },
+  {
+    slug: 'moncrief-creek-bridge-replacement', name: 'Moncrief Creek Bridge Replacement', services: ['cmt'], region: 'jax',
+    location: 'Jacksonville, FL', client: 'City of Jacksonville',
+    desc: 'Construction materials testing for the removal of the existing structure and construction of a new bridge with approaches, utilities and drainage.',
+    scope: ['Construction materials testing', 'Compliance with project specifications, FDOT standards and City requirements', 'Testing for bridge, approaches, utilities and drainage'],
+  },
+  {
+    slug: 'jta-solicitation-20-013', name: 'JTA Solicitation No. 20-013 (Watson Civil Construction)', services: ['cmt'], region: 'jax',
+    location: 'Jacksonville, FL', client: 'Jacksonville Transportation Authority',
+    desc: 'Quality control materials testing as a certified DBE/LSBE subconsultant to Watson Civil Construction.',
+    scope: ['Field and laboratory materials testing', 'Compaction and density verification', 'Certified DBE/LSBE participation'],
+  },
+  {
+    slug: 'rivers-edge-iii-rivertown-roundabout', name: 'Rivers Edge III CDD – SR 13 RiverTown Roundabout', services: ['cei', 'geo'], region: 'jax',
+    location: 'St. Johns County, FL', client: 'Rivers Edge III Community Development District', year: '2024–2025',
+    desc: 'CEI and geotechnical services for an FDOT-permitted roundabout on SR 13 at RiverTown.',
+    scope: ['Construction engineering and inspection', 'Geotechnical engineering oversight', 'FDOT permit compliance', 'Estimated duration of 11.7 months (July 2024 – June 2025)'],
+  },
+  {
+    slug: 'gale-lemerand-stadium-road-uf', name: 'Gale Lemerand Drive & Stadium Road (UF)', services: ['cmt'], region: 'gvl',
+    location: 'Gainesville, FL', client: 'University of Florida', year: '2017–2018',
+    desc: 'Drilled shaft inspection and concrete testing at the University of Florida campus.',
+    scope: ['Inspection of three drilled shafts', 'Slurry evaluation', 'Concrete sampling', 'Laboratory testing of cast-in-place concrete cylinders for compliance with project and FDOT specifications'],
+  },
+  {
+    slug: 'fire-station-14-parking-lot', name: 'Fire Station 14 Parking Lot', services: ['cmt'], region: 'Florida',
+    location: 'Florida', client: null,
+    desc: 'Construction materials testing for a fire station parking lot.',
+    scope: ['Construction materials testing', 'Soils and pavement testing'],
+  },
+  {
+    slug: 'anastasia-state-park-pavement-evaluation', name: 'Pine Ridge Drainage Improvements – Anastasia State Park', services: ['geo'], region: 'jax',
+    location: 'St. Augustine, St. Johns County, FL', client: 'Florida Department of Environmental Protection',
+    desc: 'Pavement condition survey and geotechnical exploration for the internal park roadway and parking lot.',
+    scope: ['Pavement condition survey', 'Geotechnical field borings', 'Assessment of pavement performance and subsurface soils', 'Recommendations for pavement rehabilitation, maintenance and site preparation'],
+  },
+  {
+    slug: 'north-florida-international-school', name: 'North Florida International School – Tennis Complex', services: ['geo'], region: 'gvl',
+    location: 'Lake City, FL', client: 'North Florida International School',
+    desc: 'Geotechnical evaluation for a new tennis complex with shallow groundwater and clay soils.',
+    scope: ['Three SPT borings to 25 ft', 'Groundwater encountered at approximately 1.5–2.0 ft below grade', 'Recommendations for clay undercutting and compacted fill', 'Evaluation of possible deep pile foundations'],
+  },
+  {
+    slug: 'interlachen-cd-facility', name: 'Interlachen C&D Facility', services: ['geo'], region: 'jax',
+    location: 'Interlachen, Putnam County, FL', client: 'Private developer',
+    desc: 'Geotechnical exploration for a proposed construction and demolition debris facility of about 20 acres.',
+    scope: ['SPT borings', 'Groundwater observations', 'Geotechnical recommendations for site development'],
+  },
+  {
+    slug: 'williston-airport-bulk-hangar', name: 'Williston Municipal Airport (X60) – Bulk Hangar', services: ['geo'], region: 'gvl',
+    location: 'Williston, Levy County, FL', client: 'Passero Associates, LLC',
+    desc: 'Geotechnical exploration and pavement evaluation for a new hangar, performed with Bensatec Geosciences.',
+    scope: ['Standard Penetration Test (SPT) borings', 'Infiltration testing', 'Bulk sampling for CBR / pavement evaluation', 'Evaluation of Ocala limestone and karst risk'],
+  },
+  {
+    slug: 'williston-airport-bulk-hangar-geophysical', name: 'Williston Municipal Airport – Bulk Hangar Geophysical Survey', services: ['geo'], region: 'gvl',
+    location: '1800 SW 19th Avenue, Williston, FL', client: 'Passero Associates, LLC',
+    desc: 'Electrical resistivity imaging survey to screen the hangar site for karst features, performed with Geohazards, Inc.',
+    scope: ['Electrical resistivity imaging (six transects)', 'Karst and sinkhole risk screening', 'Coordination with the geotechnical exploration'],
+  },
+  {
+    slug: 'williston-airport-awos-tower', name: 'Williston Municipal Airport (X60) – AWOS Tower', services: ['geo'], region: 'gvl',
+    location: 'Williston, Levy County, FL', client: 'Passero Associates, LLC',
+    desc: 'Geotechnical exploration and foundation recommendations for an Automated Weather Observing System tower.',
+    scope: ['Subsurface borings', 'Laboratory testing', 'Engineering analysis', 'Shallow spread footing and drilled shaft foundation options'],
+  },
+  {
+    slug: '119-gaillardia-loop', name: '119 Gaillardia Loop', services: ['geo'], region: 'jax',
+    location: 'St. Augustine, St. Johns County, FL', client: 'B Construction, LLC',
+    desc: 'Residential geotechnical exploration to assess soil and groundwater conditions for foundation design.',
+    scope: ['SPT borings', 'Groundwater evaluation', 'Foundation design recommendations'],
+  },
+  {
+    slug: '4233-venetia-blvd-sodl-residence', name: '4233 Venetia Blvd. (Sodl Residence)', services: ['geo'], region: 'jax',
+    location: 'Jacksonville, Duval County, FL', client: 'Private owner',
+    desc: 'Geotechnical exploration for a proposed two-story home along the Yacht Basin off the St. Johns River.',
+    scope: ['Subsurface investigation', 'Laboratory testing', 'Shallow spread footing recommendations', 'Earthwork recommendations'],
+  },
+  {
+    slug: 'johnson-residence-slope-stability', name: 'Johnson Residence – Slope Stability Analysis', services: ['geo'], region: 'Florida',
+    location: 'Florida', client: 'Private owner',
+    desc: 'Slope stability analysis for a residential property.',
+    scope: ['Slope stability analysis', 'Geotechnical recommendations'],
+  },
 ];
 
 export const credentials = [
