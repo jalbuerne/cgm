@@ -1,25 +1,40 @@
 # CGM Engineering Consultants, Inc. — www.cgmengineers.com
 
-Static website for **CGM Engineering Consultants, Inc.** (formerly NicNevol Engineering Services, Inc., nicnevol.com).
+Website for **CGM Engineering Consultants, Inc.** (formerly NicNevol Engineering Services, Inc.).
 
-Services, offices and phone numbers are unchanged from nicnevol.com; only the legal name, brand and domain change.
-
-## Structure
+## How it is organized
 
 ```
-index.html              single-page site (About, Services, Projects, Offices, Contact)
-assets/css/styles.css   styles (brand teal #0a4f4e, asphalt gray #5a5a5a, Jost font)
-assets/js/main.js       mobile menu + footer year
-assets/img/             CGM logos (horizontal + stacked) and favicon
+src/data.mjs      ← ALL the text: services, offices, phones, projects, FAQs (edit here)
+src/build.mjs     ← page templates + SEO (titles, descriptions, schema.org, sitemap)
+src/assets/       ← CSS, JavaScript, logos
+docs/             ← the generated website (do not edit by hand)
 ```
 
-## Preview locally
+After editing anything in `src/`, regenerate the site:
 
 ```bash
-python3 -m http.server 8000
+node src/build.mjs
 ```
 
-## Before going live
+## Pages
 
-- Connect the contact form to a real form handler (it currently opens the visitor's email client to `info@cgmengineers.com`).
-- Set up 301 redirects from every `nicnevol.com` URL to `https://www.cgmengineers.com/`.
+- `/` home · `/services/` + one page per service · `/locations/` + one page per office
+- `/projects/` (filterable) · `/about/` (includes the NicNevol → CGM name change) · `/contact/`
+- `sitemap.xml`, `robots.txt`, `404.html`
+
+## Online preview (GitHub Pages)
+
+Settings → Pages → Source: **Deploy from a branch** → branch `claude/happy-turing-35b1dw`, folder `/docs` → Save.
+The preview appears at `https://jalbuerne.github.io/cgm/`.
+
+The preview build is marked **noindex** so Google does not index it before launch.
+
+## Launch checklist (when moving to www.cgmengineers.com)
+
+1. Build for production (indexable, adds `CNAME`): `node src/build.mjs --production`
+2. Point the domain to the host and enable HTTPS.
+3. 301-redirect every nicnevol.com URL to www.cgmengineers.com (keep nicnevol.com renewed).
+4. Submit `https://www.cgmengineers.com/sitemap.xml` in Google Search Console.
+5. Update the Google Business Profile for each office (name, website) and directory listings.
+6. Optional: connect the contact form to a form service (it currently opens the visitor's email app).
