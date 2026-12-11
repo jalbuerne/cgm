@@ -82,6 +82,8 @@
         li.classList.toggle('dim', !on);
         li.style.order = on ? keys.indexOf(li.dataset.svc) : 10;
       });
+      var count = $('.wo-count', chooser); if (count) count.textContent = keys.length + ' of 4 services';
+      var cta = $('.wo-cta', chooser); if (cta) cta.href = cta.dataset.base + '?service=' + keys.join(',');
     };
     $('.chooser-results', chooser).style.display = 'flex';
     $('.chooser-results', chooser).style.flexDirection = 'column';
@@ -196,7 +198,7 @@
   if (form) {
     var params = new URLSearchParams(location.search);
     var pre = params.get('service');
-    if (pre) $$('input[name=service]', form).forEach(function (c) { if (c.dataset.key === pre) c.checked = true; });
+    if (pre) { var pk = pre.split(','); $$('input[name=service]', form).forEach(function (c) { if (pk.indexOf(c.dataset.key) > -1) c.checked = true; }); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var err = $('.form-error', form);

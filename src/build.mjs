@@ -429,15 +429,19 @@ function home() {
       </div>
     </div>
     <div class="chooser reveal" aria-labelledby="chooser-title">
-      <p class="chooser-step">Start here</p>
-      <h2 id="chooser-title">What are you building?</h2>
-      <div class="chooser-options" role="group">
-        ${choices.map((c, i) => `<button type="button" class="chip" aria-pressed="${i === 0}" data-svcs="${c.svcs.join(' ')}">${esc(c.label)}</button>`).join('')}
+      <div class="wo-head"><span>Field work order</span><span>CGM · Form 01</span></div>
+      <div class="wo-body">
+        <p class="wo-step"><b>1</b> Project type</p>
+        <h2 id="chooser-title">What are you building?</h2>
+        <div class="wo-options" role="group" aria-label="Project type">
+          ${choices.map((c, i) => `<button type="button" class="wo-opt chip" aria-pressed="${i === 0}" data-svcs="${c.svcs.join(' ')}"><span class="box" aria-hidden="true"></span>${esc(c.label)}</button>`).join('')}
+        </div>
+        <p class="wo-step"><b>2</b> Recommended scope <span class="wo-count" aria-live="polite"></span></p>
+        <ul class="chooser-results">
+          ${services.map((s) => `<li data-svc="${s.key}"><a href="${R}services/${s.slug}/"><span class="wo-code">${{ geo: 'GEO', cmt: 'CMT', cei: 'CEI', civil: 'CIV' }[s.key]}</span><span class="wo-name">${esc(s.name)}</span><span class="wo-stamp" aria-hidden="true"></span></a></li>`).join('')}
+        </ul>
+        <a class="btn btn-primary wo-cta" href="${R}contact/" data-base="${R}contact/">Request a proposal for this scope ${icon('arrow')}</a>
       </div>
-      <p class="chooser-label">Services you'll likely need:</p>
-      <ul class="chooser-results">
-        ${services.map((s) => `<li data-svc="${s.key}"><a href="${R}services/${s.slug}/">${icon(s.icon)}<span>${esc(s.name)}</span>${icon('arrow', 'icon go')}</a></li>`).join('')}
-      </ul>
     </div>
   </div>
   <div class="container">
@@ -982,7 +986,7 @@ function insightsIndex() {
 <section class="page-hero">
   <div class="container">${breadcrumbs(R, [['Insights', 'insights/']]).html}
     <h1>Insights from the field</h1>
-    <p class="lead">Practical guidance on Florida soils, testing and inspection from our engineers.</p>
+    <p class="lead one-line">Practical guidance on Florida soils, testing and inspection from our engineers.</p>
   </div>
 </section>
 <section class="section">
