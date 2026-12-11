@@ -21,5 +21,5 @@ python3 -m http.server 8000
 
 ## Before going live
 
-- Confirm the email address `info@cgmengineers.com` (placeholder) and connect the contact form to a real form handler (it currently uses `mailto:`).
+- Connect the contact form to a real form handler (it currently opens the visitor's email client to `info@cgmengineers.com`).
 - Set up 301 redirects from every `nicnevol.com` URL to `https://www.cgmengineers.com/`.
