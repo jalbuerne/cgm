@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, offices, services, credentials, homeFaqs, fdotWorkTypes, team, clients, certLogos } from './data.mjs';
 
+const leaders = ['Webert', 'Bensa'].map((n) => team.find((t) => t.name.startsWith(n)));
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(SRC, '..', 'docs');
 const PRODUCTION = process.argv.includes('--production');
@@ -62,6 +63,7 @@ const icons = {
   arrow: '<path d="M8 24h32M28 12l12 12-12 12"/>',
   clock: '<circle cx="24" cy="24" r="18"/><path d="M24 14v10l7 5"/>',
   check: '<path d="M10 25l9 9 19-19"/>',
+  linkedin: '<rect x="6" y="6" width="36" height="36" rx="6"/><path d="M15 21v13M15 15v.5M22 34V21M22 27c0-4 3-6 6-6s5 2 5 6v7"/>',
 };
 const icon = (name, cls = 'icon') => `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true">${icons[name]}</svg>`;
 
@@ -193,6 +195,7 @@ function footer(R) {
       <img src="${R}assets/img/cgm-logo-stacked.webp" alt="CGM Engineering Consultants" width="2000" height="986" loading="lazy">
       <p class="f-tag">Geotechnical engineering, materials testing, CEI and civil design across Florida.</p>
       <p class="muted small">Formerly ${esc(site.formerName)}</p>
+      <p><a class="f-social" href="${site.linkedin}" target="_blank" rel="noopener">${icon('linkedin')} LinkedIn</a></p>
     </div>
     <div class="f-col">
       <h3>Services</h3>
@@ -267,7 +270,7 @@ const orgSchema = {
   foundingDate: site.founded,
   areaServed: { '@type': 'State', name: 'Florida' },
   knowsAbout: services.map((s) => s.name).concat(fdotWorkTypes.map(([, n]) => n)),
-  employee: team.map((t) => ({ '@type': 'Person', name: t.name, jobTitle: t.role })),
+  employee: leaders.map((t) => ({ '@type': 'Person', name: t.name, jobTitle: t.role })),
   department: offices.map(localBusiness),
 };
 
@@ -923,12 +926,12 @@ function aboutPage() {
 </section>
 <section class="section section-tint" id="team">
   <div class="container">
-    <p class="eyebrow reveal">Meet our people</p>
-    <h2 class="reveal">The team behind every project</h2>
-    <div class="team-grid">
-      ${team.map((t, i) => `
-      <article class="person reveal" style="--d:${(i % 3) * 70}ms">
-        <div class="person-photo">${img(R, pimg(t.photo), t.name)}<span class="person-dept">${esc(t.dept)}</span></div>
+    <p class="eyebrow reveal">Leadership</p>
+    <h2 class="reveal">Meet our leadership</h2>
+    <div class="leader-grid">
+      ${leaders.map((t, i) => `
+      <article class="person leader reveal" style="--d:${i * 80}ms">
+        <div class="person-photo">${img(R, pimg(t.photo), t.name)}</div>
         <div class="person-body">
           <h3>${esc(t.name)}</h3>
           <p class="person-role">${esc(t.role)}</p>
@@ -936,6 +939,16 @@ function aboutPage() {
           ${t.creds && t.creds.length ? `<details><summary>Credentials</summary><ul>${t.creds.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></details>` : ''}
         </div>
       </article>`).join('')}
+    </div>
+    <div class="team-cta reveal">
+      <div>
+        <h3>Behind every project is a team of engineers, geologists, inspectors and technicians.</h3>
+        <p>Meet more of our people on LinkedIn, or join us.</p>
+      </div>
+      <div class="team-cta-actions">
+        <a class="btn btn-primary" href="${site.linkedin}" target="_blank" rel="noopener">${icon('linkedin')} Meet our team on LinkedIn</a>
+        <a class="btn btn-ghost" href="mailto:${site.email}?subject=${encodeURIComponent('Resume: career opportunity')}">${icon('mail')} Join our team: send your resume</a>
+      </div>
     </div>
   </div>
 </section>

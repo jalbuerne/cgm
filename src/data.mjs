@@ -7,6 +7,7 @@ export const site = {
   formerName: 'NicNevol Engineering Services, Inc.',
   domain: 'https://www.cgmengineers.com',
   email: 'info@cgmengineers.com',
+  linkedin: 'https://www.linkedin.com/company/nicnevol-engineering-services-inc./',
   founded: '2015',
   hours: 'Monday to Friday, 8:00 am to 5:00 pm',
   hoursSchema: 'Mo-Fr 08:00-17:00',
@@ -212,7 +213,7 @@ export const fdotWorkTypes = [
 ];
 
 export const team = [
-  { name: 'Bensa Nukunya, Ph.D., P.E.', role: 'CEO', dept: 'Geotechnical', photo: 'people/bensa-nukunya.webp',
+  { name: 'Bensa Nukunya, Ph.D., P.E.', role: 'CFO', dept: 'Geotechnical', photo: 'people/bensa-nukunya.webp',
     bio: 'Licensed professional engineer with over 32 years of experience managing geotechnical engineering, construction materials testing and transportation projects across Florida and the southeastern United States.',
     creds: ['Ph.D., Civil Engineering, University of Florida', 'P.E. Florida #59440; also registered in Georgia, North Carolina and Louisiana', 'Quality Control Manager, Advanced MOT, FDOT Final Estimates I & II'] },
   { name: 'Webert Lovencin, P.E.', role: 'President', dept: 'CEI', photo: 'people/webert-lovencin.webp',
