@@ -170,8 +170,8 @@ function footer(R) {
   const officeCols = offices.map((o) => `
       <div class="footer-office">
         <h3>${esc(o.city)}${o.badge === 'Headquarters' ? ' <small>HQ</small>' : ''}</h3>
-        <p>${esc(o.street)}<br>${esc(o.locality)}, FL ${o.zip}</p>
-        <p>${o.phones.map((p) => `<a href="${tel(p)}">${p}</a>`).join('<br>')}${o.fax ? `<br><span class="muted">Fax ${o.fax}</span>` : ''}</p>
+        <p class="f-addr">${esc(o.street)}<span class="f-sep">, </span><br>${esc(o.locality)}, FL ${o.zip}</p>
+        <p class="f-phones">${o.phones.map((p, i) => `<a href="${tel(p)}"${i ? ' class="alt"' : ''}>${p}</a>`).join('<br>')}${o.fax ? `<br><span class="muted fax">Fax ${o.fax}</span>` : ''}</p>
       </div>`).join('');
   return `
 <section class="cta-band">
@@ -191,13 +191,15 @@ function footer(R) {
   <div class="container footer-grid">
     <div class="footer-brand">
       <img src="${R}assets/img/cgm-logo-stacked.webp" alt="CGM Engineering Consultants" width="2000" height="986" loading="lazy">
-      <p>Geotechnical engineering, materials testing, CEI and civil design across Florida.</p>
+      <p class="f-tag">Geotechnical engineering, materials testing, CEI and civil design across Florida.</p>
       <p class="muted small">Formerly ${esc(site.formerName)}</p>
     </div>
-    <div>
+    <div class="f-col">
       <h3>Services</h3>
-      <ul>${services.map((s) => `<li><a href="${R}services/${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul>
-      <h3 class="mt">Company</h3>
+      <ul>${services.map((s) => `<li><a href="${R}services/${s.slug}/"><span class="f-long">${esc(s.name)}</span><span class="f-short">${esc(s.short)}</span></a></li>`).join('')}</ul>
+    </div>
+    <div class="f-col">
+      <h3>Company</h3>
       <ul><li><a href="${R}about/">About us</a></li><li><a href="${R}projects/">Projects</a></li><li><a href="${R}insights/">Insights</a></li><li><a href="${R}careers/">Careers</a></li><li><a href="${R}contact/">Contact</a></li></ul>
     </div>
     <div class="footer-offices">${officeCols}
