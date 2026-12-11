@@ -8,7 +8,7 @@ export const site = {
   domain: 'https://www.cgmengineers.com',
   email: 'info@cgmengineers.com',
   founded: '2015',
-  hours: 'Monday – Friday, 8:00 am – 5:00 pm',
+  hours: 'Monday to Friday, 8:00 am to 5:00 pm',
   hoursSchema: 'Mo-Fr 08:00-17:00',
   mainPhone: '904.423.1083',
 };
@@ -31,9 +31,9 @@ export const offices = [
     counties: ['Duval', 'St. Johns', 'Clay', 'Nassau', 'Baker', 'Putnam', 'Flagler'],
     cities: ['Jacksonville', 'Jacksonville Beach', 'St. Augustine', 'Orange Park', 'Fernandina Beach', 'Fleming Island', 'Ponte Vedra', 'Palm Coast'],
     lab: 'Our Jacksonville laboratory is AASHTO accredited and FDOT certified, supporting soils, concrete and asphalt testing for projects throughout Northeast Florida.',
-    intro: 'Our Jacksonville headquarters is home to our geotechnical, materials testing, CEI and civil design teams, and to our AASHTO-accredited laboratory. From the Northside to the Beaches and down to St. Johns County, we know the sands, clays and high groundwater of the First Coast.',
+    intro: 'Our Jacksonville headquarters is home to our geotechnical, materials testing, CEI and civil design teams, and to our AASHTO accredited laboratory. From the Northside to the Beaches and down to St. Johns County, we know the sands, clays and high groundwater of the First Coast.',
     seoTitle: 'Geotechnical Engineering & Materials Testing in Jacksonville, FL',
-    seoDesc: 'Geotechnical engineering, construction materials testing, CEI and civil design in Jacksonville, FL. AASHTO-accredited lab. Serving Duval, St. Johns, Clay & Nassau counties. Call 904.423.1083.',
+    seoDesc: 'Geotechnical engineering, construction materials testing, CEI and civil design in Jacksonville, FL. AASHTO accredited lab. Serving Duval, St. Johns, Clay & Nassau counties. Call 904.423.1083.',
   },
   {
     slug: 'gainesville-fl',
@@ -52,7 +52,7 @@ export const offices = [
     counties: ['Alachua', 'Marion', 'Columbia', 'Levy', 'Union', 'Bradford', 'Gilchrist'],
     cities: ['Gainesville', 'Ocala', 'Lake City', 'Newberry', 'Alachua', 'High Springs', 'Williston', 'Starke'],
     lab: 'Our Gainesville team supports field testing, drilled shaft and foundation inspection, and geotechnical exploration across North Central Florida.',
-    intro: 'From the University of Florida campus to growing communities across Alachua and Marion counties, our Gainesville office brings geotechnical exploration, materials testing and inspection close to your site — in karst country, where knowing what lies beneath matters most.',
+    intro: 'From the University of Florida campus to growing communities across Alachua and Marion counties, our Gainesville office brings geotechnical exploration, materials testing and inspection close to your site. In karst country, knowing what lies beneath matters most.',
     seoTitle: 'Geotechnical Engineering & Materials Testing in Gainesville, FL',
     seoDesc: 'Geotechnical engineering, sinkhole evaluation, materials testing and construction inspection in Gainesville, FL and North Central Florida. Call 352.363.2907.',
   },
@@ -73,9 +73,9 @@ export const offices = [
     counties: ['Broward', 'Miami-Dade', 'Palm Beach'],
     cities: ['Sunrise', 'Fort Lauderdale', 'Plantation', 'Weston', 'Miami', 'Hollywood', 'Pembroke Pines', 'Boca Raton', 'West Palm Beach'],
     lab: 'Our South Florida laboratory is CMEC accredited and FDOT certified, providing materials testing for Broward, Miami-Dade and Palm Beach counties.',
-    intro: 'Based in Sunrise, our South Florida team serves Broward, Miami-Dade and Palm Beach counties with geotechnical engineering, materials testing and inspection backed by our CMEC-accredited laboratory — built for South Florida limestone, fill and fast-moving schedules.',
+    intro: 'Based in Sunrise, our South Florida team serves Broward, Miami-Dade and Palm Beach counties with geotechnical engineering, materials testing and inspection backed by our CMEC accredited laboratory, built for South Florida limestone, fill and fast moving schedules.',
     seoTitle: 'Geotechnical Engineering & Materials Testing in South Florida (Sunrise, FL)',
-    seoDesc: 'Geotechnical engineering, construction materials testing and inspection in Broward, Miami-Dade and Palm Beach. CMEC-accredited lab in Sunrise, FL. Call 954.406.0082.',
+    seoDesc: 'Geotechnical engineering, construction materials testing and inspection in Broward, Miami-Dade and Palm Beach. CMEC accredited lab in Sunrise, FL. Call 954.406.0082.',
   },
 ];
 
@@ -90,10 +90,10 @@ export const services = [
     summary: 'Subsurface exploration, laboratory testing and foundation recommendations for roads, bridges, buildings and developments across Florida.',
     seoTitle: 'Geotechnical Engineering Services in Florida | Soil Borings & Foundation Design',
     seoDesc: 'Florida geotechnical engineering: soil borings, SPT, permeability testing, sinkhole evaluation and foundation recommendations. Offices in Jacksonville, Gainesville and South Florida.',
-    intro: 'Florida ground is rarely simple. Loose sands, organic soils, clay lenses, shallow groundwater and karst limestone can all change how a structure should be designed and built. Our geotechnical engineers explore, test and interpret the subsurface so your design team can build with confidence — and without costly surprises during construction.',
+    intro: 'Florida ground is rarely simple. Loose sands, organic soils, clay lenses, shallow groundwater and karst limestone can all change how a structure should be designed and built. Our geotechnical engineers explore, test and interpret the subsurface so your design team can build with confidence and without costly surprises during construction.',
     items: [
-      ['Geotechnical drilling', 'Soil borings with ATV-mounted, truck-mounted and portable rigs to reach tight sites, wetlands and right-of-way.'],
-      ['SPT & in-situ testing', 'Standard Penetration Tests and other in-situ field tests that measure soil strength and consistency at depth.'],
+      ['Geotechnical drilling', 'Soil borings with ATV mounted, truck mounted and portable rigs to reach tight sites, wetlands and right of way.'],
+      ['SPT & in situ testing', 'Standard Penetration Tests and other in situ field tests that measure soil strength and consistency at depth.'],
       ['Permeability & groundwater', 'Field permeability testing and seasonal high groundwater estimates for stormwater ponds, exfiltration and drainage design.'],
       ['Foundation recommendations', 'Shallow and deep foundation analysis, bearing capacity, settlement and site preparation recommendations.'],
       ['Soil stability analysis', 'Slope stability, embankment and retaining wall evaluations for roadway and site development projects.'],
@@ -104,7 +104,7 @@ export const services = [
     faqs: [
       ['When do I need a geotechnical report?', 'Most commercial buildings, roadways, bridges, ponds and residential developments in Florida require a geotechnical report before final design and permitting. It is best to engage a geotechnical engineer early, during site selection or schematic design, so findings can shape the design.'],
       ['How long does a geotechnical investigation take?', 'Field work for a typical site takes one to a few days, depending on the number and depth of borings and site access. Laboratory testing and the engineering report generally follow within one to three weeks. We will give you a schedule with our proposal.'],
-      ['Do you evaluate sinkhole risk?', 'Yes. We evaluate karst and sinkhole-prone conditions, especially in North Central Florida, and provide recommendations for foundation design, remediation and ground improvement.'],
+      ['Do you evaluate sinkhole risk?', 'Yes. We evaluate karst and sinkhole prone conditions, especially in North Central Florida, and provide recommendations for foundation design, remediation and ground improvement.'],
       ['Which areas of Florida do you serve?', 'We serve projects statewide from our offices in Jacksonville, Gainesville and Sunrise (South Florida).'],
     ],
   },
@@ -115,12 +115,12 @@ export const services = [
     short: 'Materials Testing',
     icon: 'flask',
     tagline: 'Accredited testing that keeps construction on spec.',
-    summary: 'Field and laboratory testing of soils, concrete and asphalt from our AASHTO and CMEC accredited, FDOT-certified laboratories.',
+    summary: 'Field and laboratory testing of soils, concrete and asphalt from our AASHTO and CMEC accredited, FDOT certified laboratories.',
     seoTitle: 'Construction Materials Testing (CMT) & Inspection in Florida | AASHTO & CMEC Accredited',
-    seoDesc: 'Construction materials testing and inspection in Florida: soils, concrete, asphalt, density testing and drilled shaft inspection. AASHTO and CMEC accredited, FDOT-certified labs.',
-    intro: 'Quality on a construction site is proven one test at a time. Our certified technicians provide field testing and inspection while our accredited laboratories in Jacksonville (AASHTO) and South Florida (CMEC) deliver reliable results — fast enough to keep crews moving and thorough enough to stand up to FDOT and owner review.',
+    seoDesc: 'Construction materials testing and inspection in Florida: soils, concrete, asphalt, density testing and drilled shaft inspection. AASHTO and CMEC accredited, FDOT certified labs.',
+    intro: 'Quality on a construction site is proven one test at a time. Our certified technicians provide field testing and inspection while our accredited laboratories in Jacksonville (AASHTO) and South Florida (CMEC) deliver reliable results: fast enough to keep crews moving and thorough enough to stand up to FDOT and owner review.',
     items: [
-      ['Soils testing', 'In-place density, Proctor, LBR and gradation testing for subgrade, base and backfill.'],
+      ['Soils testing', 'In place density, Proctor, LBR and gradation testing for subgrade, base and backfill.'],
       ['Concrete testing', 'Slump, air content, temperature, cylinder casting and compressive strength testing.'],
       ['Asphalt testing', 'Density, coring and mix verification for roadway and parking construction.'],
       ['Drilled shaft & pile inspection', 'Inspection of deep foundation installation for bridges and structures.'],
@@ -128,7 +128,7 @@ export const services = [
       ['QA/QC programs', 'Project quality control plans and documentation that meet FDOT and owner requirements.'],
     ],
     tabs: [
-      { name: 'Soils', tests: ['In-place density (nuclear gauge)', 'Modified & standard Proctor', 'Limerock Bearing Ratio (LBR)', 'Gradation & classification', 'Organic content', 'Moisture content'] },
+      { name: 'Soils', tests: ['In place density (nuclear gauge)', 'Modified & standard Proctor', 'Limerock Bearing Ratio (LBR)', 'Gradation & classification', 'Organic content', 'Moisture content'] },
       { name: 'Concrete', tests: ['Slump', 'Air content', 'Temperature', 'Unit weight', 'Cylinder casting & curing', 'Compressive strength'] },
       { name: 'Asphalt', tests: ['Field density', 'Pavement cores', 'Thickness verification', 'Mix temperature', 'Placement observation'] },
       { name: 'Inspection', tests: ['Drilled shaft inspection', 'Pile installation', 'Reinforcing steel', 'Masonry', 'Proof rolling', 'Subgrade & base observation'] },
@@ -147,7 +147,7 @@ export const services = [
     short: 'CEI',
     icon: 'clipboard',
     tagline: 'Your eyes and ears in the field, from first stake to final closeout.',
-    summary: 'CEI services for roadway, bridge, utility and infrastructure projects — from small local roads to Interstate work.',
+    summary: 'CEI services for roadway, bridge, utility and infrastructure projects, from small local roads to Interstate work.',
     seoTitle: 'Construction Engineering & Inspection (CEI) Services in Florida | FDOT CEI',
     seoDesc: 'CEI services in Florida for FDOT, counties and municipalities: daily inspection, documentation, progress tracking, DBE verification and final closeout.',
     intro: 'On public infrastructure projects, the owner needs an independent team in the field making sure the work matches the plans, the specifications and the budget. Our CEI staff handle inspection, documentation and contract administration on projects ranging from small roadway improvements to Interstate bridge and infrastructure work.',
@@ -157,12 +157,12 @@ export const services = [
       ['Progress tracking', 'Tracking of schedule, quantities and milestones with clear reporting to the owner.'],
       ['Materials acceptance', 'Verification of materials sampling, testing and certification.'],
       ['DBE & compliance review', 'DBE verification and review of FDOT project records and compliance documentation.'],
-      ['Final closeout', 'Final estimates, as-built verification and project records closeout.'],
+      ['Final closeout', 'Final estimates, as built verification and project records closeout.'],
     ],
     phases: [
-      { name: 'Pre-construction', tasks: ['Plan & specification review', 'Pre-construction meeting', 'Baseline schedule review', 'Utility coordination'] },
+      { name: 'Preconstruction', tasks: ['Plan & specification review', 'Preconstruction meeting', 'Baseline schedule review', 'Utility coordination'] },
       { name: 'Construction', tasks: ['Daily inspection & reports', 'Quantity measurement', 'Materials acceptance', 'Progress & schedule tracking', 'Change order review'] },
-      { name: 'Closeout', tasks: ['Final inspection & punch list', 'Final estimates', 'As-built verification', 'Project records closeout'] },
+      { name: 'Closeout', tasks: ['Final inspection & punch list', 'Final estimates', 'As built verification', 'Project records closeout'] },
     ],
     faqs: [
       ['What does a CEI firm do?', 'A CEI firm acts on behalf of the project owner to inspect construction, verify materials and quantities, administer the contract and document the project so it is built according to the plans and specifications.'],
@@ -196,123 +196,58 @@ export const services = [
   },
 ];
 
-// Projects copied from nicnevol.com/portfolio. `region` drives the filters (jax, gvl, sf or 'Florida').
-export const projects = [
-  {
-    slug: 'sr-49-us-129-mill-resurface', name: 'SR 49 (US 129) Mill & Resurface (T2748)', services: ['cei'], region: 'gvl',
-    location: 'Gilchrist County, FL', client: 'FDOT District Two',
-    desc: 'CEI and QA support for the milling and resurfacing of nearly 10 miles of SR 49 (US 129).',
-    scope: ['Construction engineering and inspection', 'Verification of material testing and MAC entries', 'Oversight of contractor quality control', 'Milling, new asphalt layers, shoulder reconstruction and drainage regrading (STA 145+02.46 to STA 673+03.24)'],
-  },
-  {
-    slug: 'sr-500-us-27a-mill-resurface', name: 'SR 500 (US 27A) Mill & Resurface (T2761)', services: ['cei'], region: 'Florida',
-    location: 'Florida', client: 'FDOT',
-    desc: 'Construction engineering and inspection for an FDOT milling and resurfacing project.',
-    scope: ['Construction engineering and inspection', 'Field inspection and documentation', 'Quality assurance support'],
-  },
-  {
-    slug: 'sr-121-rrr-design', name: 'SR 121 (RRR Design) from Union County to South of I-10', services: ['civil'], region: 'gvl',
-    location: 'Union & Baker Counties, FL', client: 'FDOT District Two',
-    desc: 'Maintenance of traffic assessment and constructability review for about 9.3 miles of two-lane roadway.',
-    scope: ['Maintenance of traffic (MOT) assessment', 'Constructability review', 'Resurfacing, restoration and rehabilitation (RRR) design support'],
-  },
-  {
-    slug: 'clay-county-asphalt-resurfacing-65415', name: 'Clay County Asphalt Resurfacing (Project 65415)', services: ['cmt'], region: 'jax',
-    location: 'Clay County, FL', client: 'FDOT',
-    desc: 'Asphalt materials testing in collaboration with Hubbard Construction on multiple roadways.',
-    scope: ['Asphalt technician services', 'Asphalt density and compaction testing', 'Field documentation for FDOT acceptance'],
-  },
-  {
-    slug: 'moncrief-creek-bridge-replacement', name: 'Moncrief Creek Bridge Replacement', services: ['cmt'], region: 'jax',
-    location: 'Jacksonville, FL', client: 'City of Jacksonville',
-    desc: 'Construction materials testing for the removal of the existing structure and construction of a new bridge with approaches, utilities and drainage.',
-    scope: ['Construction materials testing', 'Compliance with project specifications, FDOT standards and City requirements', 'Testing for bridge, approaches, utilities and drainage'],
-  },
-  {
-    slug: 'jta-solicitation-20-013', name: 'JTA Solicitation No. 20-013 (Watson Civil Construction)', services: ['cmt'], region: 'jax',
-    location: 'Jacksonville, FL', client: 'Jacksonville Transportation Authority',
-    desc: 'Quality control materials testing as a certified DBE/LSBE subconsultant to Watson Civil Construction.',
-    scope: ['Field and laboratory materials testing', 'Compaction and density verification', 'Certified DBE/LSBE participation'],
-  },
-  {
-    slug: 'rivers-edge-iii-rivertown-roundabout', name: 'Rivers Edge III CDD – SR 13 RiverTown Roundabout', services: ['cei', 'geo'], region: 'jax',
-    location: 'St. Johns County, FL', client: 'Rivers Edge III Community Development District', year: '2024–2025',
-    desc: 'CEI and geotechnical services for an FDOT-permitted roundabout on SR 13 at RiverTown.',
-    scope: ['Construction engineering and inspection', 'Geotechnical engineering oversight', 'FDOT permit compliance', 'Estimated duration of 11.7 months (July 2024 – June 2025)'],
-  },
-  {
-    slug: 'gale-lemerand-stadium-road-uf', name: 'Gale Lemerand Drive & Stadium Road (UF)', services: ['cmt'], region: 'gvl',
-    location: 'Gainesville, FL', client: 'University of Florida', year: '2017–2018',
-    desc: 'Drilled shaft inspection and concrete testing at the University of Florida campus.',
-    scope: ['Inspection of three drilled shafts', 'Slurry evaluation', 'Concrete sampling', 'Laboratory testing of cast-in-place concrete cylinders for compliance with project and FDOT specifications'],
-  },
-  {
-    slug: 'fire-station-14-parking-lot', name: 'Fire Station 14 Parking Lot', services: ['cmt'], region: 'Florida',
-    location: 'Florida', client: null,
-    desc: 'Construction materials testing for a fire station parking lot.',
-    scope: ['Construction materials testing', 'Soils and pavement testing'],
-  },
-  {
-    slug: 'anastasia-state-park-pavement-evaluation', name: 'Pine Ridge Drainage Improvements – Anastasia State Park', services: ['geo'], region: 'jax',
-    location: 'St. Augustine, St. Johns County, FL', client: 'Florida Department of Environmental Protection',
-    desc: 'Pavement condition survey and geotechnical exploration for the internal park roadway and parking lot.',
-    scope: ['Pavement condition survey', 'Geotechnical field borings', 'Assessment of pavement performance and subsurface soils', 'Recommendations for pavement rehabilitation, maintenance and site preparation'],
-  },
-  {
-    slug: 'north-florida-international-school', name: 'North Florida International School – Tennis Complex', services: ['geo'], region: 'gvl',
-    location: 'Lake City, FL', client: 'North Florida International School',
-    desc: 'Geotechnical evaluation for a new tennis complex with shallow groundwater and clay soils.',
-    scope: ['Three SPT borings to 25 ft', 'Groundwater encountered at approximately 1.5–2.0 ft below grade', 'Recommendations for clay undercutting and compacted fill', 'Evaluation of possible deep pile foundations'],
-  },
-  {
-    slug: 'interlachen-cd-facility', name: 'Interlachen C&D Facility', services: ['geo'], region: 'jax',
-    location: 'Interlachen, Putnam County, FL', client: 'Private developer',
-    desc: 'Geotechnical exploration for a proposed construction and demolition debris facility of about 20 acres.',
-    scope: ['SPT borings', 'Groundwater observations', 'Geotechnical recommendations for site development'],
-  },
-  {
-    slug: 'williston-airport-bulk-hangar', name: 'Williston Municipal Airport (X60) – Bulk Hangar', services: ['geo'], region: 'gvl',
-    location: 'Williston, Levy County, FL', client: 'Passero Associates, LLC',
-    desc: 'Geotechnical exploration and pavement evaluation for a new hangar, performed with Bensatec Geosciences.',
-    scope: ['Standard Penetration Test (SPT) borings', 'Infiltration testing', 'Bulk sampling for CBR / pavement evaluation', 'Evaluation of Ocala limestone and karst risk'],
-  },
-  {
-    slug: 'williston-airport-bulk-hangar-geophysical', name: 'Williston Municipal Airport – Bulk Hangar Geophysical Survey', services: ['geo'], region: 'gvl',
-    location: '1800 SW 19th Avenue, Williston, FL', client: 'Passero Associates, LLC',
-    desc: 'Electrical resistivity imaging survey to screen the hangar site for karst features, performed with Geohazards, Inc.',
-    scope: ['Electrical resistivity imaging (six transects)', 'Karst and sinkhole risk screening', 'Coordination with the geotechnical exploration'],
-  },
-  {
-    slug: 'williston-airport-awos-tower', name: 'Williston Municipal Airport (X60) – AWOS Tower', services: ['geo'], region: 'gvl',
-    location: 'Williston, Levy County, FL', client: 'Passero Associates, LLC',
-    desc: 'Geotechnical exploration and foundation recommendations for an Automated Weather Observing System tower.',
-    scope: ['Subsurface borings', 'Laboratory testing', 'Engineering analysis', 'Shallow spread footing and drilled shaft foundation options'],
-  },
-  {
-    slug: '119-gaillardia-loop', name: '119 Gaillardia Loop', services: ['geo'], region: 'jax',
-    location: 'St. Augustine, St. Johns County, FL', client: 'B Construction, LLC',
-    desc: 'Residential geotechnical exploration to assess soil and groundwater conditions for foundation design.',
-    scope: ['SPT borings', 'Groundwater evaluation', 'Foundation design recommendations'],
-  },
-  {
-    slug: '4233-venetia-blvd-sodl-residence', name: '4233 Venetia Blvd. (Sodl Residence)', services: ['geo'], region: 'jax',
-    location: 'Jacksonville, Duval County, FL', client: 'Private owner',
-    desc: 'Geotechnical exploration for a proposed two-story home along the Yacht Basin off the St. Johns River.',
-    scope: ['Subsurface investigation', 'Laboratory testing', 'Shallow spread footing recommendations', 'Earthwork recommendations'],
-  },
-  {
-    slug: 'johnson-residence-slope-stability', name: 'Johnson Residence – Slope Stability Analysis', services: ['geo'], region: 'Florida',
-    location: 'Florida', client: 'Private owner',
-    desc: 'Slope stability analysis for a residential property.',
-    scope: ['Slope stability analysis', 'Geotechnical recommendations'],
-  },
+// Projects and articles were copied from nicnevol.com into src/content/*.json (edit them there).
+
+// FDOT technical qualification (prequalification) work types.
+export const fdotWorkTypes = [
+  ['3.1', 'Minor Highway Design'],
+  ['7.1', 'Signing, Pavement Marking & Channelization'],
+  ['9.1', 'Soil Exploration'],
+  ['9.2', 'Geotechnical Classification Lab Testing'],
+  ['9.3', 'Highway Materials Testing'],
+  ['9.4.1', 'Standard Foundation Studies'],
+  ['9.5', 'Geotechnical Specialty Lab Testing'],
+  ['10.1', 'Roadway Construction Engineering Inspection'],
+  ['10.3', 'Construction Materials Inspection'],
+];
+
+export const team = [
+  { name: 'Bensa Nukunya, Ph.D., P.E.', role: 'CEO', dept: 'Geotechnical', photo: 'people/bensa-nukunya.webp',
+    bio: 'Licensed professional engineer with over 32 years of experience managing geotechnical engineering, construction materials testing and transportation projects across Florida and the southeastern United States.',
+    creds: ['Ph.D., Civil Engineering, University of Florida', 'P.E. Florida #59440; also registered in Georgia, North Carolina and Louisiana', 'Quality Control Manager, Advanced MOT, FDOT Final Estimates I & II'] },
+  { name: 'Webert Lovencin, P.E.', role: 'President', dept: 'CEI', photo: 'people/webert-lovencin.webp',
+    bio: '26 years of experience in roadway and bridge construction, including extensive service with the Florida Department of Transportation as Construction Project Engineer, Project Administrator and Consultant CEI.',
+    creds: ['Ph.D., M.S. and B.S. in Civil Engineering, University of Florida', 'P.E. Florida #77976 and Alabama #34394', 'FDOT Construction Management Academy, Drilled Shaft, Asphalt, Earthwork and MSE Wall inspection'] },
+  { name: 'Matthew G. Bolton, G.I.T.', role: 'Geologist', dept: 'Materials Testing', photo: 'people/matthew-bolton.webp',
+    bio: 'Over seven years supporting roadway and bridge construction with a focus on materials testing, inspection and quality control in accordance with FDOT standards.',
+    creds: ['B.S., Geosciences; Geological Sciences Certificate, University of Florida', 'ACI Concrete Field Testing Technician Grade I', 'FDOT CTQP: Drilled Shaft, Asphalt Paving, Earthwork, Concrete Field Inspector'] },
+  { name: 'Patrick Honoré, P.E.', role: 'Senior Roadway Design Engineer', dept: 'Design', photo: 'people/patrick-honore.webp',
+    bio: 'Over 29 years in civil engineering across highway design, traffic engineering, airport design and construction administration, highly proficient in AutoCAD Civil 3D and OpenRoads plan production.',
+    creds: ['M.S. and B.S., Civil Engineering, City College of New York', 'P.E. Florida #64872 and New York #080517', 'Certified Public Manager (CPM) I'] },
+  { name: 'Toshika L. Johnson', role: 'Project Manager & Compliance Specialist', dept: 'Administration', photo: 'people/toshika-johnson.webp',
+    bio: 'Leads payroll, billing, DBE status verification, MAC entry, OJT tracking, progress reporting and daily field report review for FDOT projects.',
+    creds: ['B.A.S. Civil Engineering Supervision & Management, Florida State College at Jacksonville (in progress)'] },
+];
+
+export const clients = [
+  ['fdot', 'Florida Department of Transportation'], ['jta', 'Jacksonville Transportation Authority'], ['jaxport', 'JAXPORT'],
+  ['jax-airport', 'Jacksonville International Airport'], ['williston-airport', 'Williston Regional Airport'], ['kimley-horn', 'Kimley-Horn'],
+  ['gai', 'GAI Consultants'], ['drmp', 'DRMP'], ['watson-civil', 'Watson Civil Construction'], ['hinson', 'James D. Hinson Electrical Contracting'],
+  ['michels', 'Michels'], ['superior', 'Superior'], ['nova', 'NOVA Engineering and Environmental'], ['ecs', 'ECS'], ['etm', 'ETM'],
+  ['waste-pro', 'Waste Pro'], ['skyline', 'Skyline Construction'], ['shine', 'Shine & Company'], ['k-factor', 'K-factor'],
+  ['trimark', 'Trimark Properties'], ['cap', 'CAP Contracting'], ['ces', 'C&ES'],
+];
+
+export const certLogos = [
+  ['fdot-prequalified', 'FDOT Prequalified'], ['dbe', 'Certified DBE'], ['sbe', 'Certified SBE'], ['jseb', 'JSEB, City of Jacksonville'],
+  ['aashto', 'AASHTO'], ['asce', 'ASCE'], ['jax-chamber', 'JAX Chamber'],
 ];
 
 export const credentials = [
   ['AASHTO', 'Accredited lab · Jacksonville'],
   ['CMEC', 'Accredited lab · South Florida'],
   ['FDOT', 'Certified laboratories'],
-  ['DBE / LSBE', 'Certified firm'],
+  ['DBE · SBE · LSBE', 'Certified firm'],
   ['JSEB', 'City of Jacksonville'],
   ['ACI', 'Certified technicians'],
   ['CTQP', 'FDOT certified staff'],

@@ -212,10 +212,30 @@
       var svcs = $$('input[name=service]:checked', form).map(function (c) { return c.value; });
       var body = [
         'Name: ' + v('name'), 'Company: ' + v('company'), 'Email: ' + v('email'), 'Phone: ' + v('phone'),
-        'Services: ' + (svcs.join(', ') || '—'), 'Project location: ' + v('location'), 'Nearest office: ' + v('office'), '', v('message')
+        'Services: ' + (svcs.join(', ') || 'Not specified'), 'Project location: ' + v('location'), 'Nearest office: ' + v('office'), '', v('message')
       ].join('\n');
-      var subject = 'Proposal request' + (svcs.length ? ' – ' + svcs.join(', ') : '') + (v('company') ? ' – ' + v('company') : '');
+      var subject = 'Proposal request' + (svcs.length ? ': ' + svcs.join(', ') : '') + (v('company') ? ' · ' + v('company') : '');
       location.href = 'mailto:info@cgmengineers.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
+  }
+
+  // Depth gauge: page scroll shown as drilling depth through Florida soil layers.
+  var gauge = $('.depth-gauge');
+  if (gauge) {
+    var ft = $('.depth-ft', gauge), layer = $('.depth-layer', gauge), bit = $('.depth-bit', gauge), fill = $('.depth-fill', gauge);
+    var layers = [[0.04, 'Topsoil'], [0.30, 'Fine sand · SP'], [0.52, 'Silty sand · SM'], [0.76, 'Clayey sand · SC'], [1.01, 'Limestone']];
+    var tick = false;
+    var draw = function () {
+      tick = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      var r = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      gauge.classList.toggle('on', scrollY > 200);
+      ft.textContent = Math.round(r * 60);
+      for (var i = 0; i < layers.length; i++) { if (r < layers[i][0]) { layer.textContent = r < 0.005 ? 'Surface' : layers[i][1]; break; } }
+      bit.style.top = 'calc(' + (r * 100) + '% - ' + (r * 4) + 'px)';
+      fill.style.height = (r * 100) + '%';
+    };
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(draw); } }, { passive: true });
+    draw();
   }
 })();
