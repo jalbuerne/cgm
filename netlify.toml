@@ -1,0 +1,20 @@
+# Netlify: builds the production (indexable) site into docs/ and publishes it.
+# The build also writes docs/_redirects (old nicnevol.com URLs -> www.cgmengineers.com).
+[build]
+  command = "node src/build.mjs --production"
+  publish = "docs"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
